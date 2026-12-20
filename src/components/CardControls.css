@@ -1,0 +1,87 @@
+.controls form {
+  margin-bottom: 26px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.at {
+  position: absolute;
+  margin-left: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.input-row input {
+  padding-left: 30px;
+}
+
+.input-row button {
+  flex: none;
+  background: var(--accent);
+  color: #140d24;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.input-row button:hover {
+  filter: brightness(1.08);
+}
+
+.field {
+  margin-bottom: 22px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  background: #0b0f16;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.segmented button {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 7px;
+  padding: 7px 18px;
+  font-size: 13px;
+}
+
+.segmented button.active {
+  background: var(--panel-raised);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+input[type="color"] {
+  width: 52px;
+  height: 40px;
+  padding: 4px;
+}
+
+.color-row code {
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+}
+
+.note {
+  margin: 18px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
