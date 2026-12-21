@@ -1,6 +1,6 @@
 import type { CardFormValues, CardOrientation, Theme } from "../lib/types.ts";
-import { EmbedSnippet } from "./EmbedSnippet.tsx";
-import "./CardControls.css";
+import { EmbedSnippet } from "./embed-snippet.tsx";
+import "./card-controls.css";
 
 interface CardControlsProps {
   values: CardFormValues;
@@ -130,8 +130,8 @@ export function CardControls({
 
       <p className="note">
         The image is generated on demand, so it always reflects the current
-        public profile. Set <code>GITHUB_TOKEN</code> on the host to raise
-        the API rate limit.
+        public profile. Set <code>GITHUB_TOKEN</code> on the host to raise the
+        API rate limit.
       </p>
     </section>
   );

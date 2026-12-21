@@ -1,5 +1,5 @@
 import { API_BASE, DEFAULT_USERNAME } from "../lib/config.ts";
-import "./Masthead.css";
+import "./masthead.css";
 
 export function Masthead() {
   return (
@@ -8,8 +8,8 @@ export function Masthead() {
         <p className="eyebrow">GITHUB IDENTITY CARD</p>
         <h1>Turn a GitHub profile into an ID badge</h1>
         <p className="lede">
-          Enter a username and get an SVG card you can drop into any README
-          with <code>![](url)</code> or <code>&lt;img&gt;</code>.
+          Enter a username and get an SVG card you can drop into any README with{" "}
+          <code>![](url)</code> or <code>&lt;img&gt;</code>.
         </p>
       </div>
       <a

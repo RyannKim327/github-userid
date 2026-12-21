@@ -1,5 +1,5 @@
 import type { ProfileSummary as Profile } from "../lib/types.ts";
-import "./ProfileSummary.css";
+import "./profile-summary.css";
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (

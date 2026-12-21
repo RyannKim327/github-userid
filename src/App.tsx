@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { CardControls } from "./components/CardControls.tsx";
-import { CardPreview } from "./components/CardPreview.tsx";
-import { Masthead } from "./components/Masthead.tsx";
+import { CardControls } from "./components/card-controls.tsx";
+import { CardPreview } from "./components/card-preview.tsx";
+import { Masthead } from "./components/masthead.tsx";
 import { buildCardPath, buildMarkdown } from "./lib/card-url.ts";
 import {
   API_BASE,

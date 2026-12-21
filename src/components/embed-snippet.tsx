@@ -1,4 +1,4 @@
-import "./EmbedSnippet.css";
+import "./embed-snippet.css";
 
 interface EmbedSnippetProps {
   markdown: string;

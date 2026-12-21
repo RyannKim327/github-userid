@@ -2,8 +2,8 @@ import type {
   CardOrientation,
   ProfileSummary as Profile,
 } from "../lib/types.ts";
-import { ProfileSummary } from "./ProfileSummary.tsx";
-import "./CardPreview.css";
+import { ProfileSummary } from "./profile-summary.tsx";
+import "./card-preview.css";
 
 interface CardPreviewProps {
   username: string;
@@ -22,8 +22,7 @@ export function CardPreview({
   error,
   profile,
 }: CardPreviewProps) {
-  const cardClass =
-    orientation === "portrait" ? "card card--portrait" : "card";
+  const cardClass = orientation === "portrait" ? "card card--portrait" : "card";
 
   return (
     <section className="panel preview" aria-label="Card preview">
@@ -48,7 +47,11 @@ export function CardPreview({
         </p>
       )}
 
-      <img className={cardClass} src={imageSrc} alt={`ID card for ${username}`} />
+      <img
+        className={cardClass}
+        src={imageSrc}
+        alt={`ID card for ${username}`}
+      />
 
       {profile && <ProfileSummary profile={profile} />}
     </section>

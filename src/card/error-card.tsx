@@ -1,7 +1,14 @@
 import type { CardOrientation, Theme } from "../lib/types.ts";
-import { LANDSCAPE_HEIGHT, LANDSCAPE_WIDTH } from "./LandscapeCard.tsx";
-import { PORTRAIT_HEIGHT, PORTRAIT_WIDTH } from "./PortraitCard.tsx";
-import { CardFrame, clip, FONT, getPalette, MONO, normalizeAccent } from "./parts.tsx";
+import { LANDSCAPE_HEIGHT, LANDSCAPE_WIDTH } from "./landscape-card.tsx";
+import { PORTRAIT_HEIGHT, PORTRAIT_WIDTH } from "./portrait-card.tsx";
+import {
+  CardFrame,
+  clip,
+  FONT,
+  getPalette,
+  MONO,
+  normalizeAccent,
+} from "./parts.tsx";
 
 export function ErrorCard({
   title,
@@ -19,7 +26,8 @@ export function ErrorCard({
   const palette = getPalette(theme);
   const safeAccent = normalizeAccent(accent);
   const width = orientation === "portrait" ? PORTRAIT_WIDTH : LANDSCAPE_WIDTH;
-  const height = orientation === "portrait" ? PORTRAIT_HEIGHT : LANDSCAPE_HEIGHT;
+  const height =
+    orientation === "portrait" ? PORTRAIT_HEIGHT : LANDSCAPE_HEIGHT;
   const portrait = orientation === "portrait";
 
   return (

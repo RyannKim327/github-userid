@@ -162,14 +162,14 @@ export function CardFrame({
     >
       <defs>
         <clipPath id="card-clip">
-          <rect width={width} height={height} rx={24} />
+          <rect width={width} height={height} rx={8} />
         </clipPath>
       </defs>
       <g clipPath="url(#card-clip)">
         <rect width={width} height={height} fill={palette.bg} />
         <rect width={width} height={headerHeight} fill={palette.header} />
         <rect width={10} height={headerHeight} fill={accent} />
-        <circle cx={dotX} cy={headerHeight / 2} r={4} fill={accent} />
+        <circle cx={dotX} cy={headerHeight / 2} r={5} fill={accent} />
         <text
           x={titleX}
           y={titleY}
@@ -210,7 +210,7 @@ export function CardFrame({
         y={1}
         width={width - 2}
         height={height - 2}
-        rx={23}
+        rx={8}
         fill="none"
         stroke={palette.border}
       />
