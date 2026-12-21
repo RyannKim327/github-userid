@@ -25,6 +25,6 @@ function ghidApi(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ command }) => ({
+export default defineConfig({
   plugins: [react(), babel({ presets: [reactCompilerPreset()] }), ghidApi()],
-}));
+});
