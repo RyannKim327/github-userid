@@ -67,6 +67,15 @@ directly into the SVG. That means GitHub's image proxy only needs to fetch one s
 
 ## Deploy
 
+### Netlify
+
+`netlify.toml` configures the Vite build and the Netlify Function that serves `/api`,
+`/api/card`, and `/api/profile`. No separate Node server is needed. After deploying, open
+`/api` for example request URLs. `GITHUB_TOKEN` is optional; if used, make it available
+to the function at runtime to raise the GitHub API rate limit.
+
+### Vercel and other Node hosts
+
 The repo includes Vercel functions in `api/`. Import the project into Vercel, set the build command
 to `npm run build` and the output directory to `dist` (both are in `vercel.json`), then deploy.
 The app and `/api/card` share one origin, so the copied Markdown URL works as-is.
@@ -75,8 +84,7 @@ Set `GITHUB_TOKEN` in the host's environment to raise the GitHub API rate limit 
 requests per hour. Profiles and avatars are cached in memory for 10 minutes and 1 hour
 respectively, and responses carry `Cache-Control` headers.
 
-The handler is a plain Node `(req, res)` function, so it can also be wired into a Netlify function,
-an Express app, or any other Node host.
+The Node handlers can also be wired into an Express app or another Node host.
 
 ### Static cards hosted in a GitHub repo
 
@@ -129,7 +137,7 @@ To add your own layout, create `src/card/MyCard.tsx` (copy an existing one), the
 - `server/github.ts` — GitHub API fetch, normalization, caching, avatar embedding
 - `server/handler.ts` — `/api/card` and `/api/profile` handlers
 - `vite.config.ts` — mounts the handlers during `dev` and `preview`
-- `api/` — deployable function entry points
+- `api/` and `netlify/functions/` — Vercel and Netlify function entry points
 - `scripts/generate-cards.ts` — writes static SVGs into `public/cards/`
 
 ## Notes
