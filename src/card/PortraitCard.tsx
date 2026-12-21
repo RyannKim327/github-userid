@@ -31,7 +31,7 @@ export function PortraitCard({ data }: { data: CardData }) {
     ? clip(profile.location, 34)
     : "Location not set";
   const year = profile.createdAt.slice(0, 4) || "—";
-  const roleWidth = Math.min(400, Math.max(180, role.length * 7.4 + 52));
+  const roleWidth = Math.min(300, Math.max(10, role.length * 7.4 + 44));
   const roleX = (PORTRAIT_WIDTH - roleWidth) / 2;
   const centerX = PORTRAIT_WIDTH / 2;
 
@@ -65,7 +65,7 @@ export function PortraitCard({ data }: { data: CardData }) {
         y={366}
         fill={palette.ink}
         fontFamily={FONT}
-        fontSize={30 - name.length / 3}
+        fontSize={30 - name.length / 2.75}
         fontWeight={700}
         textAnchor="middle"
       >

@@ -31,8 +31,8 @@ export function LandscapeCard({ data }: { data: CardData }) {
     ? clip(profile.location, 34)
     : "Location not set";
   const year = profile.createdAt.slice(0, 4) || "—";
-  const roleWidth = Math.min(300, Math.max(150, role.length * 7.4 + 44));
-  const roleX = (LANDSCAPE_WIDTH - roleWidth) / role.length;
+  const roleWidth = Math.min(300, Math.max(10, role.length * 7.74 + 44));
+  const roleX = 204;
 
   return (
     <CardFrame

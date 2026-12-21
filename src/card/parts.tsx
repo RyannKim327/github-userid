@@ -468,7 +468,7 @@ export function LinkPills({
   return (
     <g>
       {labels.map((label, i) => {
-        const width = widths[i];
+        const width = widths[i] + label.length;
         if (maxRight !== undefined && cursor + width > maxRight) {
           cursor += width + gap;
           return null;
