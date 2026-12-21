@@ -40,19 +40,22 @@ function readOptions(params: URLSearchParams): CardOptions {
   };
 }
 
-function sendSvg(res: ServerResponse, svg: string): void {
-  res.statusCode = 200;
-  res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
-  res.setHeader("Cache-Control", "public, max-age=300, s-maxage=900");
-  res.setHeader("X-Content-Type-Options", "nosniff");
-  res.end(svg);
+const CACHE_CONTROL = "public, max-age=300, s-maxage=900";
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return Response.json(body, {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": CACHE_CONTROL,
+    },
+  });
 }
 
-function sendJson(res: ServerResponse, body: unknown, status = 200): void {
-  res.statusCode = status;
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "public, max-age=300, s-maxage=900");
-  res.end(JSON.stringify(body));
+async function sendResponse(res: ServerResponse, response: Response): Promise<void> {
+  res.statusCode = response.status;
+  response.headers.forEach((value, name) => res.setHeader(name, value));
+  res.end(await response.text());
 }
 
 function statusFor(error: unknown): number {
@@ -95,27 +98,34 @@ export async function buildCardSvg(
   }
 }
 
-export async function handleCard(
-  req: IncomingMessage,
-  res: ServerResponse,
-): Promise<void> {
-  const params = searchParams(req);
-  sendSvg(res, await buildCardSvg(readUsername(params), readOptions(params)));
+export async function cardResponse(params: URLSearchParams): Promise<Response> {
+  const svg = await buildCardSvg(readUsername(params), readOptions(params));
+  return new Response(svg, {
+    headers: {
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Cache-Control": CACHE_CONTROL,
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
 }
 
-export async function handleProfile(
-  req: IncomingMessage,
-  res: ServerResponse,
-): Promise<void> {
-  const username = readUsername(searchParams(req));
+export async function profileResponse(params: URLSearchParams): Promise<Response> {
+  const username = readUsername(params);
   if (!USERNAME_PATTERN.test(username)) {
-    sendJson(res, { error: "Invalid GitHub username" }, 400);
-    return;
+    return jsonResponse({ error: "Invalid GitHub username" }, 400);
   }
 
   try {
-    sendJson(res, await getProfile(username));
+    return jsonResponse(await getProfile(username));
   } catch (error) {
-    sendJson(res, { error: messageFor(error) }, statusFor(error));
+    return jsonResponse({ error: messageFor(error) }, statusFor(error));
   }
+}
+
+export async function handleCard(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  await sendResponse(res, await cardResponse(searchParams(req)));
+}
+
+export async function handleProfile(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  await sendResponse(res, await profileResponse(searchParams(req)));
 }

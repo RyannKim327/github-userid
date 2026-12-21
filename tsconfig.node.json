@@ -24,6 +24,7 @@
     "vite.config.ts",
     "server/**/*.ts",
     "api/**/*.ts",
+    "netlify/functions/**/*.mts",
     "scripts/**/*.ts",
     "src/lib/types.ts",
     "src/lib/card.tsx",
