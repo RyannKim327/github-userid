@@ -8,8 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "server": "node server/index.ts",
-    "generate:cards": "node scripts/generate-cards.ts"
+    "server": "tsx --tsconfig tsconfig.node.json server/index.ts",
+    "generate:cards": "tsx --tsconfig tsconfig.node.json scripts/generate-cards.ts"
   },
   "dependencies": {
     "qrcode": "^1.5.4",
@@ -27,6 +27,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "oxlint": "^1.97.0",
+    "tsx": "^4.23.16",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"
   }

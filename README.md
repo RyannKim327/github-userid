@@ -110,13 +110,19 @@ These files are snapshots — regenerate and commit them to refresh. They are al
 - `src/lib/card-url.ts` — builds preview/embed URLs
 - `src/lib/config.ts` — defaults and API base
 
-**Card rendering** — split by layout so each can be edited independently:
+**Card rendering (TSX → SVG)** — layouts are React components rendered to SVG with
+`renderToStaticMarkup`, so you can edit them like normal TSX:
 
-- `src/lib/card.ts` — orientation dispatcher and error cards
-- `src/lib/card-landscape.ts` — 800×520 layout
-- `src/lib/card-portrait.ts` — 560×1000 layout
-- `src/lib/card-shared.ts` — palette, typography, avatar, QR, stats, link pills
+- `src/card/LandscapeCard.tsx` — 800×520 layout (edit this to change landscape)
+- `src/card/PortraitCard.tsx` — 560×1000 layout (edit this to change portrait)
+- `src/card/parts.tsx` — shared building blocks: `CardFrame`, `Avatar`, `QrCode`, `RolePill`, `Stats`, `LinkPills`, palette/helpers
+- `src/card/ErrorCard.tsx` — error state card
+- `src/card/index.tsx` — renders a layout to an SVG string
+- `src/lib/card.tsx` — small re-export for server/scripts
 - `src/lib/types.ts` — shared types
+
+To add your own layout, create `src/card/MyCard.tsx` (copy an existing one), then register it in
+`src/card/index.tsx` and add the option to `CardOrientation` in `src/lib/types.ts` / the UI toggle.
 
 **Backend and tooling**
 

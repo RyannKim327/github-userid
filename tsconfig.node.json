@@ -11,6 +11,7 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
+    "jsx": "react-jsx",
     "noEmit": true,
 
     /* Linting */
@@ -25,9 +26,7 @@
     "api/**/*.ts",
     "scripts/**/*.ts",
     "src/lib/types.ts",
-    "src/lib/card.ts",
-    "src/lib/card-shared.ts",
-    "src/lib/card-landscape.ts",
-    "src/lib/card-portrait.ts"
+    "src/lib/card.tsx",
+    "src/card/**/*.tsx"
   ]
 }

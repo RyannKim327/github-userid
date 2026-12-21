@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { renderCardSvg, renderErrorSvg } from "../src/lib/card.ts";
+import { renderCardSvg, renderErrorSvg } from "../src/lib/card.tsx";
 import type {
   CardOptions,
   CardOrientation,

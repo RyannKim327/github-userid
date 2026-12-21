@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import type { CardOptions, CardOrientation } from "../src/lib/types.ts";
 import { buildCardSvg } from "../server/handler.ts";
 
+
 const args = process.argv.slice(2);
 const flag = (name: string) =>
   args.find((arg) => arg.startsWith(`--${name}=`))?.split("=")[1];
