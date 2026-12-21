@@ -9,7 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "server": "tsx --tsconfig tsconfig.node.json server/index.ts",
-    "generate:cards": "tsx --tsconfig tsconfig.node.json scripts/generate-cards.ts"
+    "generate:cards": "tsx --tsconfig tsconfig.node.json scripts/generate-cards.ts",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "qrcode": "^1.5.4",
@@ -26,6 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
+    "gh-pages": "^6.3.0",
     "oxlint": "^1.97.0",
     "tsx": "^4.23.16",
     "typescript": "~7.0.2",
